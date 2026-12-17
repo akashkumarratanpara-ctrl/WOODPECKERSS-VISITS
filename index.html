@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woodpeckerss Organic - Marketing Visit Report</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --primary: #1f6f43;
+      --primary-dark: #155230;
+      --accent: #25d366;
+      --text: #1c2820;
+      --muted: #5c6d62;
+      --border: #d8e2dc;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--primary), #2d8a56);
+      color: #fff;
+      padding: 18px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(31, 111, 67, 0.18);
+    }
+    .header h1 { margin: 0 0 4px; font-size: 20px; }
+    .header p { margin: 0; font-size: 13px; opacity: 0.92; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 520px) {
+      .grid.two-col { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      background: #fcfdfb;
+      color: var(--text);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      flex: 1 1 200px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-main {
+      background: var(--accent);
+      color: #092613;
+      font-size: 15px;
+    }
+    .btn-wa {
+      background: var(--accent);
+      color: #0b2e17;
+    }
+    .btn-secondary {
+      background: #e9efec;
+      color: var(--text);
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      min-height: 18px;
+    }
+    .report-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fafcfb;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .report-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .report-actions button {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🌱 Woodpeckerss Organic</h1>
+      <p>Marketing Visit Report & Tracker (WhatsApp: +91 8866448878)</p>
+    </div>
+
+    <div class="card">
+      <form id="visitForm">
+        <div class="grid two-col">
+          <div>
+            <label for="marketer">માર્કેટિંગ કરનાર</label>
+            <input type="text" id="marketer" required placeholder="નામ લખો" />
+          </div>
+          <div>
+            <label for="visitDate">મુલાકાતની તારીખ</label>
+            <input type="date" id="visitDate" required />
+          </div>
+        </div>
+
+        <div class="grid two-col" style="margin-top:12px;">
+          <div>
+            <label for="village">ગામ / શહેર</label>
+            <input type="text" id="village" required placeholder="ગામ અથવા શહેર" />
+          </div>
+          <div>
+            <label for="farmer">ખેડૂત / દુકાનદાર</label>
+            <input type="text" id="farmer" required placeholder="ખેડૂત કે દુકાનદારનું નામ" />
+          </div>
+        </div>
+
+        <div class="grid two-col" style="margin-top:12px;">
+          <div>
+            <label for="mobile">મોબાઇલ નંબર</label>
+            <input type="tel" id="mobile" required placeholder="10 અંકનો નંબર" />
+          </div>
+          <div>
+            <label for="product">પ્રોડક્ટ</label>
+            <input type="text" id="product" value="Organic Cow Dung Fertilizer" required />
+          </div>
+        </div>
+
+        <div class="grid two-col" style="margin-top:12px;">
+          <div>
+            <label for="interest">ખાતરમાં રસ</label>
+            <select id="interest">
+              <option value="હા">હા</option>
+              <option value="ના">ના</option>
+              <option value="વિચારશે">વિચારશે</option>
+            </select>
+          </div>
+          <div>
+            <label for="sampleGiven">સેમ્પલ આપ્યું</label>
+            <select id="sampleGiven">
+              <option value="હા">હા</option>
+              <option value="ના">ના</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid two-col" style="margin-top:12px;">
+          <div>
+            <label for="orderQty">ઓર્ડર</label>
+            <input type="number" id="orderQty" min="0" value="0" required />
+          </div>
+          <div>
+            <label for="followupDate">ફોલો-અપ તારીખ</label>
+            <input type="date" id="followupDate" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="remarks">ખેડૂતનો પ્રતિભાવ / નોંધ</label>
+          <textarea id="remarks" placeholder="પ્રતિભાવ અથવા નોંધ લખો"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-main" id="oneClickBtn">✅ સેવ અને WhatsApp મોકલો</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <strong>સેવ થયેલા રિપોર્ટ્સ (<span id="count">0</span>)</strong>
+        <button type="button" class="btn-secondary" id="exportCsvBtn" style="flex:0 0 auto; padding:8px 12px;">CSV / Excel ડાઉનલોડ કરો</button>
+      </div>
+      <div id="reportsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_WHATSAPP = "918866448878";
+    const STORAGE_KEY = "woodpeckerss_visit_reports_v1";
+    const SHEET_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const form = document.getElementById("visitForm");
+    const visitDateInput = document.getElementById("visitDate");
+    const reportsList = document.getElementById("reportsList");
+    const countEl = document.getElementById("count");
+    const statusMsg = document.getElementById("statusMsg");
+    const oneClickBtn = document.getElementById("oneClickBtn");
+
+    visitDateInput.value = new Date().toISOString().split("T")[0];
+
+    function getReports() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function setReports(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderReports();
+    }
+
+    function collectData() {
+      return {
+        id: Date.now(),
+        marketer: document.getElementById("marketer").value.trim(),
+        visitDate: document.getElementById("visitDate").value,
+        village: document.getElementById("village").value.trim(),
+        farmer: document.getElementById("farmer").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        interest: document.getElementById("interest").value,
+        sampleGiven: document.getElementById("sampleGiven").value,
+        product: document.getElementById("product").value.trim(),
+        orderQty: document.getElementById("orderQty").value,
+        followupDate: document.getElementById("followupDate").value,
+        remarks: document.getElementById("remarks").value.trim()
+      };
+    }
+
+    function syncToGoogleSheet(data) {
+      if (!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+        return Promise.resolve();
+      }
+      return fetch(SHEET_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
+      }).catch((err) => {
+        console.error("Sheet sync error:", err);
+      });
+    }
+
+    function formatMessage(d) {
+      return [
+        "🌱 *Woodpeckerss Organic - Marketing Visit Report*",
+        "",
+        `*માર્કેટિંગ કરનાર:* ${d.marketer}`,
+        `*મુલાકાતની તારીખ:* ${d.visitDate}`,
+        `*ગામ / શહેર:* ${d.village}`,
+        `*ખેડૂત / દુકાનદાર:* ${d.farmer}`,
+        `*મોબાઇલ નંબર:* ${d.mobile}`,
+        `*ખાતરમાં રસ:* ${d.interest}`,
+        `*સેમ્પલ આપ્યું:* ${d.sampleGiven}`,
+        `*પ્રોડક્ટ:* ${d.product}`,
+        `*ઓર્ડર:* ${d.orderQty}`,
+        `*ફોલો-અપ તારીખ:* ${d.followupDate || "-"}`,
+        `*ખેડૂતનો પ્રતિભાવ / નોંધ:* ${d.remarks || "-"}`
+      ].join("\n");
+    }
+
+    function openWhatsApp(d) {
+      const msg = formatMessage(d);
+      const url = `https://wa.me/${TARGET_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      window.location.href = url;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      oneClickBtn.disabled = true;
+      statusMsg.textContent = "Sheet માં સેવ થઈ રહ્યું છે અને WhatsApp ખુલી રહ્યું છે...";
+
+      const data = collectData();
+      const list = getReports();
+      list.unshift(data);
+      setReports(list);
+
+      // Google Sheet માં ડેટા મોકલો (keepalive સાથે)
+      await syncToGoogleSheet(data);
+
+      // ફોર્મ રીસેટ કરો
+      form.reset();
+      visitDateInput.value = new Date().toISOString().split("T")[0];
+      document.getElementById("product").value = "Organic Cow Dung Fertilizer";
+      document.getElementById("orderQty").value = "0";
+      oneClickBtn.disabled = false;
+
+      // સીધું WhatsApp ખોલો (મોબાઈલ બ્રાઉઝરમાં popup block થતું નથી)
+      openWhatsApp(data);
+    });
+
+    function renderReports() {
+      const list = getReports();
+      countEl.textContent = list.length;
+      if (!list.length) {
+        reportsList.innerHTML = `<p style="color:#5c6d62; font-size:13px; margin-top:10px;">હજુ કોઈ રિપોર્ટ સેવ થયો નથી.</p>`;
+        return;
+      }
+      reportsList.innerHTML = list.map((d, idx) => `
+        <div class="report-item">
+          <div><strong>${d.farmer}</strong> (${d.village}) — <strong>ઓર્ડર: ${d.orderQty}</strong></div>
+          <div>માર્કેટિંગ કરનાર: ${d.marketer} | તારીખ: ${d.visitDate} | ફોલો-અપ: ${d.followupDate || "-"}</div>
+          <div>મોબાઇલ: ${d.mobile} | રસ: ${d.interest} | સેમ્પલ: ${d.sampleGiven}</div>
+          <div>પ્રોડક્ટ: ${d.product} | નોંધ: ${d.remarks || "-"}</div>
+          <div class="report-actions">
+            <button type="button" class="btn-wa" onclick="resendByIndex(${idx})">WhatsApp મોકલો</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.resendByIndex = function(idx) {
+      const list = getReports();
+      if (list[idx]) openWhatsApp(list[idx]);
+    };
+
+    function escapeCsv(val) {
+      const str = String(val ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const list = getReports();
+      if (!list.length) return;
+      const headers = [
+        "Marketer", "VisitDate", "Village", "Farmer", "Mobile",
+        "Interest", "SampleGiven", "Product", "OrderQty", "FollowupDate", "Remarks"
+      ];
+      const rows = list.map(d => [
+        d.marketer, d.visitDate, d.village, d.farmer, d.mobile,
+        d.interest, d.sampleGiven, d.product, d.orderQty, d.followupDate, d.remarks
+      ].map(escapeCsv).join(","));
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `woodpeckerss_visit_reports_${new Date().toISOString().split("T")[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderReports();
+  </script>
+</body>
+</html>
